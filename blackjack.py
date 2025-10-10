@@ -118,6 +118,8 @@ while play == 1:
             continue
 
     player_bust = player_points > 21
+    dealer_blackjack = (dealer_actual_points == 21 and len(dealer) == 2)
+    
     print("Dealer's hand:", dealer, "Points:", dealer_actual_points)
     while dealer_actual_points < 17 and player_blackjack != True and player_bust != True:
 
@@ -127,11 +129,22 @@ while play == 1:
         dealer_actual_points = calculate_points(dealer)
         print("Dealer's hand:", dealer, "Points:", dealer_actual_points)
 
-    if player_points == 21 and dealer_actual_points != 21:
-        print("Congrats! It is a blackjack!")
+    if player_blackjack and dealer_blackjack:
+        print("Both have Blackjack! It's a push.")
+        print("\nYour new balance is ${}." .format(balance))
+        winner = "Tie"
+
+    elif player_blackjack:
+        print("Congrats! You got a Blackjack!")
         balance = balance + 2.5 * bet_size
         print("\nYour new balance is ${}." .format(balance))
         winner = "Player"
+
+    elif dealer_blackjack:
+        print("Dealer has Blackjack! Dealer wins.")
+        balance = balance - bet_size
+        print("\nYour new balance is ${}." .format(balance))
+        winner = "Dealer"
 
     elif player_points > 21:
         print("Dealer wins!")
