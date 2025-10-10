@@ -83,10 +83,12 @@ while play == 1:
     dealer_visible_points = calculate_points([dealer[0]])
     dealer_actual_points = calculate_points(dealer)
 
-    print("Player's hand: ", player, "Points: ", player_points)
+    print("\nPlayer's hand: ", player, "Points: ", player_points)
 
     print("Dealer's hand: ", [dealer[0], "??"],
           "Points: ", dealer_visible_points)
+    
+    print("\n")
 
     player_blackjack = (player_points == 21 and len(player) == 2)
     count = 1
@@ -95,7 +97,7 @@ while play == 1:
         choice = input("Choose hit, stand or double = ")
 
         if choice.lower() == "hit":
-            print("Player is hitting...")
+            print("\nPlayer is hitting...")
             time.sleep(1.5)
             player.append(deck.pop())
             player_points = calculate_points(player)
@@ -103,14 +105,14 @@ while play == 1:
             count += 1
 
         elif choice.lower() == "stand":
-            print("Standing...")
+            print("\nStanding...")
             time.sleep(1.5)
             player_points = calculate_points(player)
             count += 1
             break
 
         elif choice.lower() == "double" and count == 1:
-            print("Doubling...")
+            print("\nDoubling...")
             time.sleep(1.5)
             bet_size = bet_size * 2
 
@@ -123,55 +125,55 @@ while play == 1:
     print("Dealer's hand:", dealer, "Points:", dealer_actual_points)
     while dealer_actual_points < 17 and player_blackjack != True and player_bust != True:
 
-        print("Dealer is hitting...")
+        print("\nDealer is hitting...")
         time.sleep(1.5)
         dealer.append(deck.pop())
         dealer_actual_points = calculate_points(dealer)
-        print("Dealer's hand:", dealer, "Points:", dealer_actual_points)
+        print("\nDealer's hand:", dealer, "Points:", dealer_actual_points)
 
     if player_blackjack and dealer_blackjack:
-        print("Both have Blackjack! It's a push.")
+        print("\nBoth have Blackjack! It's a push.")
         print("\nYour new balance is ${}." .format(balance))
         winner = "Tie"
 
     elif player_blackjack:
-        print("Congrats! You got a Blackjack!")
+        print("\nCongrats! You got a Blackjack!")
         balance = balance + 2.5 * bet_size
         print("\nYour new balance is ${}." .format(balance))
         winner = "Player"
 
     elif dealer_blackjack:
-        print("Dealer has Blackjack! Dealer wins.")
+        print("\nDealer has Blackjack! Dealer wins.")
         balance = balance - bet_size
         print("\nYour new balance is ${}." .format(balance))
         winner = "Dealer"
 
     elif player_points > 21:
-        print("Dealer wins!")
+        print("\nDealer wins!")
         balance = balance - bet_size
         print("\nYour new balance is ${}." .format(balance))
         winner = "Dealer"
 
     elif dealer_actual_points > 21:
-        print("Player wins!")
+        print("\nPlayer wins!")
         balance = balance + 2*bet_size
         print("\nYour new balance is ${}." .format(balance))
         winner = "Player"
 
     elif player_points > dealer_actual_points:
-        print("Player wins!")
+        print("\nPlayer wins!")
         balance = balance + 2*bet_size
         print("\nYour new balance is ${}." .format(balance))
         winner = "Player"
 
     elif dealer_actual_points > player_points:
-        print("Dealer wins!")
+        print("\nDealer wins!")
         balance = balance - bet_size
         print("\nYour new balance is ${}." .format(balance))
         winner = "Dealer"
 
     else:
-        print("Push! It's a tie.")
+        print("\nPush! It's a tie.")
         print("\nYour new balance is ${}." .format(balance))
         winner = "Tie"
 
